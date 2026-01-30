@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;600;700&family=Poppins:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <title>miau labs</title>
+</head>
+
+<body class="scroll-smooth font-['Poppins'] flex flex-col items-center justify-between w-screen h-screen">
+  <header class="flex items-center justify-center bg-gray-50 p-1 shadow-md w-full">
+    <nav class="flex items-center justify-between w-full max-w-screen-xl p-1 px-5 space-x-2">
+      <a class="flex items-center justify-start space-x-1 hover:opacity-95" href="/">
+        <svg width="32" height="42" viewBox="0 0 32 42" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path
+            d="M24.151 41.466L8.70032 40.9725C8.70032 40.9725 9.8633 33.1508 6.13194 30.9802C3.58867 29.4996 1.3315 22.5839 1.9736 17.8782C1.98233 17.8156 1.99107 17.7529 2.0009 17.6916C2.32631 15.5848 3.2567 13.9532 5.03557 13.51C10.786 12.0785 14.8898 13.1883 14.8898 13.1883C14.8898 13.1883 15.8398 13.2019 17.2474 13.499C17.2976 13.5088 17.3479 13.5198 17.3981 13.5321C21.3828 14.4099 28.7484 17.5356 29.0672 28.6341C29.5062 43.8821 24.151 41.4635 24.151 41.4635V41.466Z"
+            fill="#3F3D56" />
+          <path
+            d="M17.2474 13.5003C17.2212 14.2958 17.0607 15.0865 16.768 15.8378C16.1609 17.3958 15.0536 18.5854 13.6514 19.1882C9.45161 20.9954 4.55071 19.203 2.07187 17.2595C2.06205 17.3209 1.86549 18.486 1.85675 18.5486C2.95421 19.3932 8.32576 20.2072 9.34459 20.2072C10.892 20.2072 12.3814 19.9187 13.706 19.3478C15.1464 18.7278 16.2832 17.505 16.9067 15.9053C17.2048 15.1417 17.3686 14.34 17.3981 13.5322C17.3479 13.5199 17.2976 13.5089 17.2474 13.4991V13.5003Z"
+            fill="#F59E0B" />
+          <path
+            d="M18.3897 14.513L15.9272 7.55071C15.9272 7.55071 18.8833 1.85418 16.5606 1.22191C14.2379 0.588418 11.8453 3.99038 11.8453 3.99038C11.8453 3.99038 7.41182 2.2495 5.72358 3.67363C5.72358 3.67363 2.9084 -0.757142 1.22017 0.113298C-0.469156 0.983738 1.82077 7.25606 1.82077 7.25606C1.82077 7.25606 -1.6649 13.0091 1.00941 16.3312C3.68372 19.6546 13.7465 22.3445 18.3908 14.5118L18.3897 14.513Z"
+            fill="#3F3D56" />
+          <path
+            d="M23.672 37.2992C24.5107 37.719 25.3865 38.1463 26.3037 38.1058C27.221 38.0653 28.1853 37.4011 28.3283 36.3821C28.4026 35.8554 28.2562 35.2919 28.4353 34.7983C28.6767 34.1354 29.4542 33.8788 30.058 34.1059C30.663 34.333 31.1064 34.9199 31.4252 35.5399C32.0215 36.7013 32.2595 38.2261 31.6207 39.358C31.067 40.339 30.0165 40.7834 29.0403 41.164C27.7386 41.671 26.2863 42.1731 25.025 41.5507C23.7572 40.9246 23.066 39.1162 23.5355 37.6515"
+            fill="#3F3D56" />
+          <path
+            d="M9.79896 11.3836C9.79896 11.3836 8.28327 10.7022 7.29938 11.5542L8.43615 13.5136L9.80006 11.3848L9.79896 11.3836Z"
+            fill="#F59E0B" />
+          <path
+            d="M1.84369 20.3262L4.64685 37.1065C4.64685 37.1065 0.404432 41.962 5.85897 41.8761C11.3135 41.7914 9.72247 38.6399 9.72247 38.6399L7.97963 24.0744"
+            fill="#3F3D56" />
+          <path
+            d="M5.72198 41.9999C4.2445 41.9999 3.35125 41.6194 3.06514 40.8668C2.54426 39.4967 4.24013 37.4083 4.5306 37.0646L2.64581 24.5199L2.86094 24.4794L4.76429 37.1468L4.72498 37.191C4.70532 37.2131 2.76593 39.4562 3.26607 40.7698C3.52269 41.445 4.39301 41.7753 5.85848 41.752C7.89506 41.72 9.20765 41.24 9.65537 40.3646C10.0583 39.5765 9.63243 38.7073 9.62807 38.6987L9.61823 38.6778L9.61496 38.6545L8.40284 28.5186L8.61905 28.4854L9.82899 38.5992C9.90107 38.7527 10.2778 39.6379 9.84647 40.485C9.35179 41.4548 8.01081 41.9643 5.86175 41.9975C5.8148 41.9975 5.76893 41.9975 5.72307 41.9975L5.72198 41.9999Z"
+            fill="#2F2E41" />
+          <path
+            d="M8.9646 20.3262L11.7678 37.1065C11.7678 37.1065 7.52534 41.962 12.9799 41.8761C18.4344 41.7914 16.8434 38.6399 16.8434 38.6399L15.1005 24.0744"
+            fill="#3F3D56" />
+          <path
+            d="M12.8429 42C11.3654 42 10.4721 41.6194 10.186 40.8668C9.66515 39.4991 11.3578 37.4133 11.6504 37.0658L10.5246 30.3135L10.7397 30.268L11.8863 37.1456L11.8459 37.191C11.8262 37.2131 9.88683 39.4562 10.387 40.7698C10.6436 41.445 11.515 41.7765 12.9794 41.752C15.017 41.72 16.3307 41.24 16.7774 40.3622C17.1803 39.5716 16.7533 38.7073 16.749 38.6987L16.738 38.6778L14.993 24.089L15.2092 24.0559L16.9488 38.5992C17.0209 38.7527 17.3976 39.6379 16.9663 40.485C16.4716 41.4549 15.1306 41.9643 12.9816 41.9975C12.9346 41.9975 12.8887 41.9975 12.8429 41.9975V42Z"
+            fill="#2F2E41" />
+        </svg>
+        <span class="text-xs">miau</span>
+      </a>
+
+      <input id="ofxFile" type="file" accept=".ofx"
+        class="file:mr-4 file:rounded-l-lg file:border-0 file:bg-gray-200 file:px-4 file:py-2 file:text-sm file:font-semibold file:text-gray-700 hover:file:opacity-85 cursor-pointer border border-r-xl rounded-lg" />
+    </nav>
+  </header>
+
+  <main class="flex flex-col max-w-screen-xl space-y-8 p-8 items-center justify-start h-max w-full">
+
+    <div id="preview" class="relative overflow-x-auto shadow-xs rounded-lg border border-default" />
+
+
+    <script>
+      document.getElementById('ofxFile').addEventListener('change', function (event) {
+        const file = event.target.files[0];
+
+        if (file) {
+          const reader = new FileReader();
+
+          reader.onload = function (e) {
+            const fileContent = e.target.result;
+
+            if (typeof fileContent === "string")
+              displayContent(fileContent);
+
+          };
+
+          reader.readAsText(file);
+        }
+      });
+
+      function displayContent(fileContent) {
+        const lines = readLines(fileContent);
+        const preview = document.getElementById('preview');
+
+        preview.innerHTML = '';
+
+        const table = document.createElement('table');
+        table.className = 'w-full text-sm text-left';
+
+        const thead = document.createElement('thead');
+        const tbody = document.createElement('tbody');
+        thead.className = "bg-gray-50";
+
+        lines.forEach((line, index) => {
+          if (line.trim() === '') return;
+
+          const row = document.createElement('tr');
+          row.className = "border-t";
+
+          const cells = line.split('|');
+
+          cells.forEach(cell => {
+            const cellElement = document.createElement(index === 0 ? 'th' : 'td');
+            cellElement.className = "px-6 py-2 whitespace-nowrap"
+            cellElement.textContent = cell.trim();
+            row.appendChild(cellElement);
+          });
+
+          if (index === 0) {
+            thead.appendChild(row);
+          } else {
+            tbody.appendChild(row);
+          }
+        });
+
+
+        table.appendChild(thead);
+        table.appendChild(tbody);
+        preview.appendChild(table);
+      }
+
+      function readLines(ofx) {
+        const tags = /^(\s+)?<(DTPOSTED|TRNAMT|MEMO)>/
+        const amount = /^-?\d+\.\d+$/
+        const date = /^\d{14}\[.+\]/
+
+        const content = ofx
+          .split(/[\r\n]+/g)
+          .filter((line) => tags.test(line))
+          .map((line) => line.replace(/\s\s+/, " ").replace(tags, ""))
+          .map((line) => {
+            if (date.test(line))
+              return `\n${line.substring(6, 8)}/${line.substring(4, 6)}/${line.substring(0, 4)}`
+
+            if (amount.test(line))
+              return line.trim().replace(".", ",")
+
+            return line.trim()
+          }).join("|").concat("|")
+
+        return "data|valor|descricao|"
+          .concat(content)
+          .split("\n")
+          .map((line) => line.replace(/\|$/, ""))
+      }
+    </script>
+  </main>
+
+
+  <footer class="flex w-screen items-center justify-center p-2 bg-gray-800 h-8">
+    <p class="text-gray-50 text-xs">
+      &copy; 2026 miau labs. todos os miaus reservados.
+    </p>
+  </footer>
+</body>
+
+</html>
