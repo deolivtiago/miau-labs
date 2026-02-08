@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
-    href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;600;700&family=Poppins:wght@400;500;600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
     rel="stylesheet">
   <script src="https://cdn.tailwindcss.com"></script>
 
@@ -16,8 +16,8 @@
 </head>
 
 <body class="scroll-smooth font-['Poppins'] flex flex-col items-center justify-between w-screen h-screen">
-  <header class="flex items-center justify-center bg-gray-50 p-1 shadow-md w-full">
-    <nav class="flex items-center justify-between w-full max-w-screen-xl p-1 px-5 space-x-2">
+  <header class="flex items-center justify-center bg-zinc-50 p-1 shadow-md w-full">
+    <nav class="container flex items-center justify-around w-full max-w-screen-2xl p-1 px-5 space-x-2">
       <a class="flex items-center justify-start space-x-1 hover:opacity-95" href="/">
         <svg width="32" height="42" viewBox="0 0 32 42" fill="none" xmlns="http://www.w3.org/2000/svg">
           <path
@@ -52,11 +52,11 @@
       </a>
 
       <input id="ofxFile" type="file" accept=".ofx"
-        class="file:mr-4 file:rounded-l-lg file:border-0 file:bg-gray-200 file:px-4 file:py-2 file:text-sm file:font-semibold file:text-gray-700 hover:file:opacity-85 cursor-pointer border border-r-xl rounded-lg" />
+        class="file:mr-4 file:rounded-l-lg file:border-0 file:bg-zinc-200 file:px-4 file:py-2 file:text-sm file:font-semibold file:text-zinc-700 hover:file:opacity-85 cursor-pointer border border-r-xl rounded-lg" />
     </nav>
   </header>
 
-  <main class="flex flex-col max-w-screen-xl space-y-8 p-8 items-center justify-start h-max w-full">
+  <main class="flex flex-col container space-y-8 py-8 items-center justify-start h-max w-full">
 
     <div id="preview" class="relative overflow-x-auto shadow-xs rounded-lg border border-default" />
 
@@ -91,7 +91,7 @@
 
         const thead = document.createElement('thead');
         const tbody = document.createElement('tbody');
-        thead.className = "bg-gray-50";
+        thead.className = "bg-zinc-50";
 
         lines.forEach((line, index) => {
           if (line.trim() === '') return;
@@ -122,35 +122,43 @@
       }
 
       function readLines(ofx) {
-        const tags = /^(\s+)?<(DTPOSTED|TRNAMT|MEMO)>/
-        const amount = /^-?\d+\.\d+$/
-        const date = /^\d{14}\[.+\]/
+        let content = ofx
+          .replace(/[\r\n]+/g, "")
+          .replace(/\s\s+/g, " ")
+          .replace(/\s?</g, "\n<")
+          .replace(/<\/[^<]+/g, "")
+          .split(/[\n]/g)
+        console.log(content)
+        content = content
+          .filter(l => /<(DTPOSTED|TRNAMT|MEMO)>/.test(l))
+          .map(l => {
+            const isDate = /<DTPOSTED>/.test(l)
+            const isAmount = /<TRNAMT>/.test(l)
 
-        const content = ofx
-          .split(/[\r\n]+/g)
-          .filter((line) => tags.test(line))
-          .map((line) => line.replace(/\s\s+/, " ").replace(tags, ""))
-          .map((line) => {
-            if (date.test(line))
-              return `\n${line.substring(6, 8)}/${line.substring(4, 6)}/${line.substring(0, 4)}`
+            if (isDate) {
+              const yyyy = l.replace(/[^\d]/g, "").substring(0, 4)
+              const mm = l.replace(/[^\d]/g, "").substring(4, 6)
+              const dd = l.replace(/[^\d]/g, "").substring(6, 8)
+              return `\n${dd}/${mm}/${yyyy}`
+            }
 
-            if (amount.test(line))
-              return line.trim().replace(".", ",")
+            if (isAmount) return l.replace(".", ",").replace(/[^\d,]/g, "")
 
-            return line.trim()
+            return l.replace(/<MEMO>\s?/, "").trim()
           }).join("|").concat("|")
 
-        return "data|valor|descricao|"
-          .concat(content)
-          .split("\n")
-          .map((line) => line.replace(/\|$/, ""))
+        console.log(content)
+
+        return "data|valor|descricao\n"
+          .concat(content).split("\n")
+          .map((l) => l.replace(/\|$/, ""))
       }
     </script>
   </main>
 
 
-  <footer class="flex w-screen items-center justify-center p-2 bg-gray-800 h-8">
-    <p class="text-gray-50 text-xs">
+  <footer class="flex w-screen items-center justify-center p-2 bg-zinc-800 h-8">
+    <p class="text-zinc-50 text-xs">
       &copy; 2026 miau labs. todos os miaus reservados.
     </p>
   </footer>
